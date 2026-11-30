@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Майнкрафт: задачи на движение — стр. 96–99</title>
+<style>
+  :root{
+    --bg:#dff3ff;
+    --panel:#f4fff2;
+    --line:#5b7f35;
+    --accent:#7ecb5a;
+    --accent2:#5cb4ff;
+    --gold:#f4c35f;
+    --danger:#ff8b7b;
+    --ok:#9be07f;
+    --text:#203030;
+    --stone:#d7d7d7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(#7ed5ff 0%, #cdefff 22%, #f7fff4 22%, #f7fff4 100%);
+    color:var(--text);
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 40px;}
+  .hero{
+    background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(239,255,239,.96));
+    border:4px solid var(--line);
+    box-shadow:0 8px 0 #36531f;
+    border-radius:14px;
+    padding:18px;
+    margin-bottom:18px;
+  }
+  h1{margin:0 0 8px;font-size:30px;color:#2a6b1f}
+  h2{margin:0 0 10px;font-size:24px;color:#2a5fa0}
+  .subtitle{font-size:18px;line-height:1.4}
+  .minecraft-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .avatar{
+    width:96px;height:96px;border:4px solid #36531f;border-radius:10px;position:relative;
+    background: linear-gradient(#85d7ff 0 35%, #8dcf68 35% 100%);
+    overflow:hidden;flex:0 0 auto;
+  }
+  .avatar:before{content:"";position:absolute;left:30px;top:18px;width:36px;height:36px;background:#f6c69c;border:3px solid #6d4b30}
+  .avatar:after{content:"";position:absolute;left:22px;top:52px;width:52px;height:28px;background:#3d79c7;border:3px solid #244b7d}
+  .tip{flex:1;min-width:250px;background:#fffce7;border:3px dashed #d09a20;border-radius:12px;padding:12px 14px;font-size:18px;line-height:1.45}
+  .toolbar{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    background:#eef8ff;border:3px solid #7cb0d8;border-radius:12px;padding:12px 14px;margin:14px 0 18px;
+  }
+  .left-tools,.right-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  button{
+    border:none;border-radius:10px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer;
+    box-shadow:0 4px 0 rgba(0,0,0,.18);transition:.12s transform;
+  }
+  button:active{transform:translateY(2px)}
+  .btn-main{background:var(--accent2);color:white}
+  .btn-check{background:var(--accent);color:#17310f}
+  .btn-reset{background:#ffc9a4;color:#6d3207}
+  .score{font-size:18px;font-weight:700;background:white;padding:10px 14px;border-radius:10px;border:2px solid #9fc7e5}
+  .section{margin:20px 0}
+  .section-title{margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{
+    background:rgba(255,255,255,.97);border:3px solid #8db5cf;border-radius:14px;padding:14px;
+    box-shadow:0 6px 0 rgba(56,97,125,.18);
+  }
+  .card h3{margin:0 0 10px;font-size:20px;color:#255886}
+  .task{font-size:18px;line-height:1.45}
+  .options{display:grid;gap:8px;margin-top:12px}
+  .option{display:flex;gap:10px;align-items:flex-start;padding:10px;border:2px solid #d3e6f4;border-radius:10px;background:#fbfeff}
+  .option.correct-glow{border-color:#5dbb47;background:#eefde8}
+  .option.wrong-glow{border-color:#ef876f;background:#fff0ed}
+  .label-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#e9f3fb;font-weight:700;color:#245a8b;flex:0 0 auto}
+  .feedback{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:16px;display:none}
+  .feedback.ok{display:block;background:#eefde8;border:2px solid #78c767}
+  .feedback.bad{display:block;background:#fff0ed;border:2px solid #f0907b}
+  .formula-card{background:#fff;border:3px solid #d1c38d;border-radius:14px;padding:14px;box-shadow:0 6px 0 rgba(117,96,34,.16)}
+  .formula-card h3{margin:0 0 12px;color:#8a6300}
+  .sentence{font-size:18px;line-height:1.6}
+  .slot-line{display:inline-flex;gap:8px;flex-wrap:wrap;vertical-align:middle}
+  .slot{
+    min-width:120px;min-height:42px;padding:8px 10px;border:2px dashed #8ba16b;border-radius:10px;background:#f6fff1;
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#426126;margin:0 4px 4px 0;
+  }
+  .slot.filled{border-style:solid;background:#ecffd8}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    padding:9px 12px;border-radius:999px;border:2px solid #7fa9d0;background:#edf7ff;cursor:pointer;font-weight:700;
+    user-select:none;
+  }
+  .chip.used{opacity:.45}
+  .formula-feedback{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:16px;display:none}
+  .formula-feedback.ok{display:block;background:#eefde8;border:2px solid #78c767}
+  .formula-feedback.bad{display:block;background:#fff0ed;border:2px solid #f0907b}
+  .small-note{font-size:15px;color:#466;line-height:1.4}
+  .footer-note{margin-top:18px;background:#fffce7;border:3px solid #f2d170;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45}
+  .tag{display:inline-block;background:#e5f6df;border:2px solid #8bc16d;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700;margin-bottom:8px}
+  @media (max-width:700px){
+    h1{font-size:24px}
+    h2{font-size:22px}
+    .subtitle,.task,.sentence{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">Математика 4 класс • стр. 96–99</div>
+    <h1>Майнкрафт: закрепление по задачам на движение</h1>
+    <div class="subtitle">Сначала вспомни правила, потом реши задачи. Печатать почти не нужно: выбирай ответы и собирай предложения из плашек. Есть лишние плашки — будь внимателен!</div>
+    <div class="minecraft-row">
+      <div class="avatar" aria-hidden="true"></div>
+      <div class="tip"><b>Подсказка.</b> Если тела движутся <b>в противоположных направлениях</b>, то скорость удаления находят <b>сложением</b> скоростей.</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="left-tools">
+      <button class="btn-check" onclick="checkAll()">Проверить всё</button>
+      <button class="btn-reset" onclick="resetAll()">Начать заново</button>
+    </div>
+    <div class="right-tools">
+      <div class="score">Верно: <span id="scoreNow">0</span> из <span id="scoreMax">10</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">1. Собери правила из плашек</h2>
+    <div class="grid" id="formulaGrid"></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">2. Реши задачи</h2>
+    <div class="grid" id="taskGrid"></div>
+  </div>
+
+  <div class="footer-note">
+    <b>Как рассуждать?</b><br>
+    1) Сначала узнай, что нужно найти: <b>скорость</b>, <b>время</b> или <b>расстояние</b>.<br>
+    2) Если движение в противоположных направлениях — сначала найди <b>скорость удаления</b>.<br>
+    3) Потом используй нужную формулу.
+  </div>
+</div>
+
+<script>
+const formulaTasks = [
+  {
+    id:'f1',
+    title:'Правило 1',
+    textParts:['Чтобы найти скорость, нужно ', ' ', ' ', '.'],
+    slots:['расстояние','разделить на время'],
+    chips:['расстояние','разделить на время','умножить на время','сложить скорости'],
+    explain:'Верно: скорость = расстояние : время.'
+  },
+  {
+    id:'f2',
+    title:'Правило 2',
+    textParts:['Чтобы найти время, нужно ', ' ', ' ', '.'],
+    slots:['расстояние','разделить на скорость'],
+    chips:['расстояние','разделить на скорость','умножить на скорость','вычесть скорости'],
+    explain:'Верно: время = расстояние : скорость.'
+  },
+  {
+    id:'f3',
+    title:'Правило 3',
+    textParts:['Чтобы найти расстояние, нужно ', ' ', ' ', '.'],
+    slots:['скорость','умножить на время'],
+    chips:['скорость','умножить на время','разделить на время','прибавить время'],
+    explain:'Верно: расстояние = скорость × время.'
+  },
+  {
+    id:'f4',
+    title:'Правило 4',
+    textParts:['Чтобы найти скорость удаления при движении в противоположных направлениях, нужно ', ' ', '.'],
+    slots:['сложить скорости'],
+    chips:['сложить скорости','вычесть скорости','умножить скорости'],
+    explain:'Верно: скорость удаления = сумма скоростей.'
+  }
+];
+
+const mcqTasks = [
+  {
+    id:'q1',
+    title:'Задача 1',
+    prompt:'Два лыжника вышли из одного посёлка в противоположных направлениях. Их скорости — 15 км/ч и 17 км/ч. За какое время расстояние между ними станет 96 км?',
+    options:['2 ч','3 ч','4 ч','6 ч'],
+    answer:1,
+    explain:'15 + 17 = 32 (км/ч) — скорость удаления. 96 : 32 = 3 (ч).'
+  },
+  {
+    id:'q2',
+    title:'Задача 2',
+    prompt:'Найди скорость удаления Глеба и Антона, если при движении в противоположных направлениях Глеб проходит 3 км за 1 ч, а Антон — 4 км за 1 ч.',
+    options:['1 км/ч','7 км/ч','12 км/ч','43 км/ч'],
+    answer:1,
+    explain:'3 + 4 = 7 (км/ч).'
+  },
+  {
+    id:'q3',
+    title:'Задача 3',
+    prompt:'Два поезда одновременно отправились от вокзала в противоположных направлениях со скоростями 80 км/ч и 90 км/ч. Через какое время они окажутся на расстоянии 680 км друг от друга?',
+    options:['3 ч','4 ч','5 ч','8 ч'],
+    answer:1,
+    explain:'80 + 90 = 170 (км/ч). 680 : 170 = 4 (ч).'
+  },
+  {
+    id:'q4',
+    title:'Задача 4',
+    prompt:'Что нужно узнать сначала, чтобы решить задачу: два друга пошли в противоположных направлениях со скоростями 65 м/мин и 75 м/мин. Через сколько минут расстояние между ними станет 420 м?',
+    options:['Скорость удаления друзей','Сколько метров прошёл первый друг','На сколько скорость одного больше скорости другого','Сколько минут они уже шли'],
+    answer:0,
+    explain:'Сначала узнаём скорость удаления: 65 + 75 = 140 (м/мин).'
+  },
+  {
+    id:'q5',
+    title:'Задача 5',
+    prompt:'Два друга пошли в противоположных направлениях со скоростями 65 м/мин и 75 м/мин. Через сколько минут расстояние между ними станет 420 м?',
+    options:['2 мин','3 мин','4 мин','6 мин'],
+    answer:1,
+    explain:'65 + 75 = 140 (м/мин). 420 : 140 = 3 (мин).'
+  },
+  {
+    id:'q6',
+    title:'Задача 6',
+    prompt:'Две улитки одновременно поползли от ромашки в противоположных направлениях со скоростями 4 см/мин и 5 см/мин. Через какое время расстояние между ними станет 126 см?',
+    options:['9 мин','12 мин','14 мин','18 мин'],
+    answer:2,
+    explain:'4 + 5 = 9 (см/мин). 126 : 9 = 14 (мин).'
+  }
+];
+
+let placed = {};
+let selectedSlot = null;
+
+function renderFormulaTasks(){
+  const grid = document.getElementById('formulaGrid');
+  grid.innerHTML='';
+  formulaTasks.forEach((task, idx) => {
+    placed[task.id] = Array(task.slots.length).fill(null);
+    const card = document.createElement('div');
+    card.className = 'formula-card';
+    let sentenceHTML = '';
+    for(let i=0;i<task.textParts.length;i++){
+      sentenceHTML += task.textParts[i];
+      if(i < task.slots.length){
+        sentenceHTML += `<span class="slot" id="${task.id}_slot_${i}" onclick="activateSlot('${task.id}',${i})">плашка</span>`;
+      }
+    }
+    card.innerHTML = `
+      <h3>${task.title}</h3>
+      <div class="sentence">${sentenceHTML}</div>
+      <div class="chips" id="${task.id}_chips">
+        ${task.chips.map((chip,cIdx)=>`<span class="chip" id="${task.id}_chip_${cIdx}" onclick="placeChip('${task.id}',${cIdx})">${chip}</span>`).join('')}
+      </div>
+      <div class="small-note">Сначала нажми на пустое место, потом выбери нужную плашку. Нажми на заполненную плашку, чтобы убрать её.</div>
+      <div id="${task.id}_feedback" class="formula-feedback"></div>
+    `;
+    grid.appendChild(card);
+    task.slots.forEach((_,i)=>{
+      const slot = document.getElementById(`${task.id}_slot_${i}`);
+      slot.textContent = '...';
+      slot.addEventListener('click',()=>activateSlot(task.id,i));
+    });
+  });
+}
+
+function activateSlot(taskId, slotIndex){
+  selectedSlot = {taskId, slotIndex};
+  document.querySelectorAll('.slot').forEach(s=>s.style.outline='none');
+  const slot = document.getElementById(`${taskId}_slot_${slotIndex}`);
+  slot.style.outline='3px solid #5cb4ff';
+}
+
+function placeChip(taskId, chipIndex){
+  if(!selectedSlot || selectedSlot.taskId !== taskId) return;
+  const task = formulaTasks.find(t=>t.id===taskId);
+  const chipText = task.chips[chipIndex];
+  const slotIdx = selectedSlot.slotIndex;
+
+  // if chip already used in this task, do nothing
+  if(placed[taskId].includes(chipIndex)) return;
+
+  // return old chip if present
+  const existing = placed[taskId][slotIdx];
+  if(existing !== null){
+    document.getElementById(`${taskId}_chip_${existing}`).classList.remove('used');
+  }
+
+  placed[taskId][slotIdx] = chipIndex;
+  const slot = document.getElementById(`${taskId}_slot_${slotIdx}`);
+  slot.textContent = chipText;
+  slot.classList.add('filled');
+  document.getElementById(`${taskId}_chip_${chipIndex}`).classList.add('used');
+}
+
+function clearFormulaTask(taskId){
+  const task = formulaTasks.find(t=>t.id===taskId);
+  task.slots.forEach((_,i)=>{
+    const usedIndex = placed[taskId][i];
+    if(usedIndex !== null){
+      document.getElementById(`${taskId}_chip_${usedIndex}`).classList.remove('used');
+    }
+    placed[taskId][i] = null;
+    const slot = document.getElementById(`${taskId}_slot_${i}`);
+    slot.textContent='...';
+    slot.classList.remove('filled');
+    slot.style.outline='none';
+  });
+  const fb = document.getElementById(`${taskId}_feedback`);
+  fb.className='formula-feedback';
+  fb.textContent='';
+}
+
+document.addEventListener('click', (e)=>{
+  const slot = e.target.closest('.slot');
+  const chip = e.target.closest('.chip');
+  if(slot && slot.classList.contains('filled')){
+    const [taskId,,slotIndex] = slot.id.split('_');
+    const idx = Number(slotIndex);
+    const chipIndex = placed[taskId][idx];
+    if(chipIndex !== null){
+      placed[taskId][idx] = null;
+      document.getElementById(`${taskId}_chip_${chipIndex}`).classList.remove('used');
+      slot.textContent = '...';
+      slot.classList.remove('filled');
+      const fb = document.getElementById(`${taskId}_feedback`);
+      fb.className='formula-feedback';
+      fb.textContent='';
+    }
+  }
+  if(!slot && !chip){
+    selectedSlot = null;
+    document.querySelectorAll('.slot').forEach(s=>s.style.outline='none');
+  }
+});
+
+function renderMcqTasks(){
+  const grid = document.getElementById('taskGrid');
+  grid.innerHTML='';
+  mcqTasks.forEach((task) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <h3>${task.title}</h3>
+      <div class="task">${task.prompt}</div>
+      <div class="options">
+        ${task.options.map((opt, idx) => `
+          <label class="option" id="${task.id}_opt_${idx}">
+            <span class="label-badge">${String.fromCharCode(1040+idx)}</span>
+            <span><input type="radio" name="${task.id}" value="${idx}" style="margin-right:8px">${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div id="${task.id}_feedback" class="feedback"></div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function checkFormulas(){
+  let correct = 0;
+  formulaTasks.forEach(task => {
+    const chosen = placed[task.id].map(idx => idx === null ? null : task.chips[idx]);
+    const ok = chosen.length === task.slots.length && chosen.every((txt,i)=>txt===task.slots[i]);
+    const fb = document.getElementById(`${task.id}_feedback`);
+    if(ok){
+      correct++;
+      fb.className = 'formula-feedback ok';
+      fb.textContent = 'Верно! ' + task.explain;
+    } else {
+      fb.className = 'formula-feedback bad';
+      fb.textContent = 'Проверь ещё раз. ' + task.explain;
+    }
+  });
+  return correct;
+}
+
+function checkMcq(){
+  let correct = 0;
+  mcqTasks.forEach(task => {
+    const selected = document.querySelector(`input[name="${task.id}"]:checked`);
+    const fb = document.getElementById(`${task.id}_feedback`);
+    document.querySelectorAll(`[id^="${task.id}_opt_"]`).forEach((el, idx)=>{
+      el.classList.remove('correct-glow','wrong-glow');
+    });
+    if(selected && Number(selected.value) === task.answer){
+      correct++;
+      fb.className = 'feedback ok';
+      fb.textContent = 'Верно! ' + task.explain;
+      document.getElementById(`${task.id}_opt_${task.answer}`).classList.add('correct-glow');
+    } else {
+      fb.className = 'feedback bad';
+      fb.textContent = 'Пока неверно. ' + task.explain;
+      document.getElementById(`${task.id}_opt_${task.answer}`).classList.add('correct-glow');
+      if(selected){
+        document.getElementById(`${task.id}_opt_${selected.value}`).classList.add('wrong-glow');
+      }
+    }
+  });
+  return correct;
+}
+
+function checkAll(){
+  const total = checkFormulas() + checkMcq();
+  document.getElementById('scoreNow').textContent = total;
+}
+
+function resetAll(){
+  formulaTasks.forEach(task => clearFormulaTask(task.id));
+  mcqTasks.forEach(task => {
+    document.querySelectorAll(`input[name="${task.id}"]`).forEach(r=>r.checked=false);
+    document.querySelectorAll(`[id^="${task.id}_opt_"]`).forEach(el=>el.classList.remove('correct-glow','wrong-glow'));
+    const fb = document.getElementById(`${task.id}_feedback`);
+    fb.className='feedback';
+    fb.textContent='';
+  });
+  document.getElementById('scoreNow').textContent = '0';
+  selectedSlot = null;
+}
+
+document.getElementById('scoreMax').textContent = formulaTasks.length + mcqTasks.length;
+renderFormulaTasks();
+renderMcqTasks();
+</script>
+</body>
+</html>
