@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зимняя почта — галактический квест</title>
+<style>
+:root{--ink:#172b61;--blue:#158bff;--yellow:#ffcc45;--mint:#dfffe9;--sky:#d8f6ff}*{box-sizing:border-box}
+body{margin:0;font:600 19px/1.35 "Trebuchet MS",Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 30% 10%,#2954b8,#08133e 67%);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:4px solid #ffb700;outline-offset:3px}
+#app{max-width:1130px;margin:auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:white}
+.logo{font-size:clamp(25px,4vw,47px);font-weight:1000;text-shadow:0 4px #123e85}.logo b{color:#ffd640}
+.pill{display:inline-block;border:2px solid #94ecff;background:#fff;color:var(--ink);padding:9px 16px;border-radius:20px}
+button{border:3px solid #2467c5;background:#fff;border-radius:18px;color:var(--ink);font-weight:900;padding:12px 16px;box-shadow:0 5px 0 #113778;transition:transform .1s}
+button:hover:not(:disabled){transform:translateY(-2px)}button:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #113778}button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:#ffde67;border-color:#ef9a00}.done{background:#c9ffe1;border-color:#2bae78}
+.panel{margin:18px 0;padding:20px;border:4px solid #58c8ff;border-radius:28px;background:#f7fdff;box-shadow:0 9px 0 #14418b}
+.status{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.progress{background:#d4e5ff;height:18px;border-radius:18px;overflow:hidden;border:2px solid #73bbf6;flex:1;min-width:120px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#5de7a4,#f8cc39);transition:width .25s}
+.map{position:relative;min-height:310px;overflow:hidden;border-radius:25px;border:4px solid #a8edff;background:radial-gradient(circle at 54% 60%,#366dcb70,transparent 52%),radial-gradient(circle at 85% 22%,#852be870,transparent 25%),radial-gradient(circle at 12% 25%,#10c2f35c,transparent 30%),#101c6c}
+.map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 2px);background-size:35px 37px;opacity:.5;pointer-events:none}
+.map-title{position:relative;text-align:center;padding:11px;color:white;font-size:clamp(23px,3vw,34px);font-weight:1000;text-shadow:0 3px #101a58}.map-title span{color:#ffdd4c}
+.track{position:absolute;inset:44px 25px 8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:8px}
+.track:before{content:"";position:absolute;left:8%;right:8%;top:48%;border-top:5px dotted #b3f5ff;z-index:0}
+.station{position:relative;z-index:1;min-height:168px;border:3px solid #ffdc61;border-radius:49% 49% 32% 32%;background:radial-gradient(circle at 35% 20%,#fffca4,#fead40 65%,#dd4f57);box-shadow:0 10px 0 #7f338e;color:#13215e;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 4px}
+.station:nth-child(2){background:radial-gradient(circle at 30% 22%,#d1fff6,#64bcf4 65%,#2271bf)}
+.station:nth-child(3){background:radial-gradient(circle at 30% 22%,#fff5b9,#f98b40 65%,#cd3572)}
+.station:nth-child(4){background:radial-gradient(circle at 30% 22%,#defabc,#83d659 65%,#369eaa)}
+.station:nth-child(5){background:radial-gradient(circle at 30% 22%,#ffe8ef,#ff9bd0 65%,#a548cb)}
+.station .emoji{font-size:39px}.station strong{font-size:14px;line-height:1.08;max-width:120px;text-transform:uppercase}.station small{font-size:13px;font-weight:900}
+.station.locked{filter:grayscale(.7)}.station.clear{outline:4px solid #70f8b8}
+h1,h2,h3{margin:0 0 12px}h2{font-size:clamp(25px,3.8vw,36px)}p{margin:10px 0}.note{font-size:20px;background:#e9f4ff;border-left:7px solid #32acf6;padding:12px;border-radius:10px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:18px 0}
+.choice{min-height:110px;font-size:24px}.choice .pic{display:block;font-size:43px}.choice.ok{background:#beffd8;border-color:#2ca869}.choice.no{background:#ffe5e5;border-color:#df6a6a}
+.feedback{min-height:40px;padding:8px 14px;border-radius:12px;background:#e7f2ff;margin-top:12px}.feedback.good{background:#d5ffe6}.feedback.warn{background:#fff0ce}
+.counter{font-size:17px;font-weight:900;padding:9px;border-radius:12px;background:#e9f4ff}
+.wordgrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:530px;margin:16px auto}
+.wordgrid button{font-size:clamp(17px,3vw,28px);border:2px solid #7ac5ee;box-shadow:none;padding:0;min-width:0;aspect-ratio:1;border-radius:10px}
+.wordgrid .selected{background:#ffde74}.wordgrid .found{background:#90edb9}
+.wordlist{display:flex;flex-wrap:wrap;gap:8px}.wordlist span{background:#dfeaff;border-radius:12px;padding:7px 12px}.wordlist .found{background:#aaf1bd;text-decoration:line-through}
+.question{border:3px solid #aedcff;border-radius:20px;margin:12px 0;padding:16px;background:white}
+.question h3{margin-bottom:10px}.answer-btn{padding:10px 18px;font-size:24px;min-width:65px}
+.answer-btn.chosen{background:#d8ffdf}.question.solved{background:#e2ffed;border-color:#53c488}
+.sudoku{margin:18px auto;border:5px solid #366bbc;width:min(100%,390px);display:grid;grid-template-columns:repeat(4,1fr)}
+.sudoku button{font-size:clamp(29px,5vw,47px);aspect-ratio:1;box-shadow:none;border:1px solid #6c91c5;border-radius:0;padding:0}
+.sudoku .fixed{background:#d7eaff;cursor:default}.sudoku .valid{background:#c2ffdf}.sudoku .wrong{background:#ffe1e1}
+.scene{position:relative;min-height:290px;border:4px solid #a2dcff;border-radius:22px;background:linear-gradient(#c0e8ff 0 52%,#efffff 53% 100%);overflow:hidden;margin:16px 0}
+.scene:before{content:"❄️  ❄️      ❄️  ❄️";position:absolute;top:8px;left:0;right:0;text-align:center;font-size:28px}
+.object{position:absolute;font-size:clamp(35px,5vw,58px);border:2px solid transparent;box-shadow:none;padding:4px 8px;background:transparent}.object:hover{background:#fff9b0}.object.found{background:#b6ffd1;border-color:#3a9b70}
+.end{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.trophy{font-size:80px;text-align:center}.hide{display:none!important}.hint{font-weight:700;color:#5771a0;font-size:16px}
+@media(max-width:680px){#app{padding:9px}.map{min-height:400px}.track{inset:53px 8px 12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:10px}.track:before{display:none}.station{min-height:135px}.station .emoji{font-size:29px}.station strong{font-size:12px}.station:nth-child(4){grid-column:1/2}.station:nth-child(5){grid-column:3/4}.panel{padding:12px}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body><main id="app">
+<header><div class="logo">🚀 ГАЛАКТИЧЕСКАЯ <b>ПОЧТА</b></div><div class="pill">❄️ Зимний рейс</div></header>
+<section class="panel status"><strong id="summary">Посылки: 0 из 5</strong><div class="progress"><span id="bar" style="width:0"></span></div><button id="restart">↻ Сначала</button></section>
+<div class="map" aria-label="Карта из пяти станций"><div class="map-title">КАРТА <span>ПУТЕШЕСТВИЯ</span></div><div class="track" id="map-stations"></div></div>
+<section class="panel" id="play" aria-live="polite"></section>
+</main>
+<script>
+(()=>{
+'use strict';
+const KEY='galaxy-winter-post-v1';
+const names=['БУКВЕННЫЙ СПУТНИК','БЮРО ЭТИКЕТОК','СЧЁТНЫЙ КОСМОПОРТ','СОРТИРОВОЧНАЯ СТАНЦИЯ','ГЛАВПОЧТАМТ'];
+const icons=['🔤','🏷️','🧮','📦','🏤'];
+const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}})();
+const state={done:Array.isArray(saved?.done)?saved.done.slice(0,5).map(Boolean):[false,false,false,false,false],selected:0,round:0,found:[],trace:[],math:[],sudoku:[],seen:[]};
+while(state.done.length<5)state.done.push(false);
+const $=s=>document.querySelector(s), play=$('#play'),feedback=(s,good=false)=>{const f=$('#feedback');if(f){f.textContent=s;f.className='feedback '+(good?'good':'warn')}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:state.done}))}catch{}};
+const unlocked=i=>i===0||state.done[i-1]||state.done[i];
+const saveAndNext=()=>{state.done[state.selected]=true;persist();renderMap();play.innerHTML='<div class="trophy">📦 ✅ 🚀</div><h2>Посылка готова!</h2><p>Шпонка доволен. Лети дальше!</p><div class="end"><button class="primary" id="next">Следующая станция →</button><button id="mapback">К карте</button></div>';$('#next').onclick=()=>open(Math.min(4,state.selected+1));$('#mapback').onclick=()=>{play.innerHTML='<h2>🗺️ Выбери станцию</h2><p>Нажми на планету на карте.</p>'};if(state.done.every(Boolean)){play.innerHTML='<div class="trophy">🏆🎄🚀</div><h2>Почта доставлена!</h2><p>Все пять посылок на месте. Ты молодец!</p><button class="primary" id="mapback">К карте</button>';$('#mapback').onclick=()=>{play.innerHTML='<h2>🗺️ Выбери станцию</h2><p>Можно пройти ещё раз.</p>'}}};
+function renderMap(){const count=state.done.filter(Boolean).length;$('#summary').textContent='📦 Доставлено: '+count+' из 5';$('#bar').style.width=(count*20)+'%';$('#map-stations').innerHTML=names.map((n,i)=>'<button class="station '+(state.done[i]?'clear':unlocked(i)?'':'locked')+'" data-st="'+i+'" '+(unlocked(i)?'':'disabled')+'><span class="emoji">'+icons[i]+'</span><strong>'+(i+1)+'. '+n+'</strong><small>'+(state.done[i]?'✅ Готово':unlocked(i)?'Открыто':'🔒 Закрыто')+'</small></button>').join('');document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>open(+b.dataset.st))}
+function shell(i,task){play.innerHTML='<div class="row"><span class="pill">СТАНЦИЯ '+(i+1)+'/5</span><span class="counter">🤖 Шпонка: '+task+'</span></div><h2>'+icons[i]+' '+names[i]+'</h2><div id="game"></div><div id="feedback" class="feedback">Всё получится!</div>'}
+function open(i){if(!unlocked(i))return;state.selected=i;state.round=0;state.found=[];state.trace=[];state.math=[];state.sudoku=[];state.seen=[];shell(i,['Читай и выбирай!','Ищи слова!','Решай и считай!','Собери ряды!','Найди груз!'][i]);[game0,game1,game2,game3,game4][i]();play.scrollIntoView({behavior:'smooth',block:'start'})}
+const wordCards=[
+{w:'СНЕГ',options:[['❄️','СНЕГ'],['🎄','ЁЛКА'],['🎁','ПОДАРОК']]},
+{w:'ШАР',options:[['🎈','ШАР'],['🎀','БАНТ'],['🕯️','СВЕЧА']]},
+{w:'ЁЛКА',options:[['🎁','ПОДАРОК'],['🎄','ЁЛКА'],['🔔','ЗВОНОК']]},
+{w:'БАНТ',options:[['🎀','БАНТ'],['❄️','СНЕГ'],['🧤','ВАРЕЖКА']]}
+];
+function game0(){const q=wordCards[state.round];$('#game').innerHTML='<p class="note">Прочитай: <strong style="font-size:35px">'+q.w+'</strong></p><p>Где этот груз?</p><div class="choices">'+q.options.map(([em,w],j)=>'<button class="choice" data-opt="'+j+'"><span class="pic">'+em+'</span></button>').join('')+'</div><p class="hint">'+(state.round+1)+' из 4</p>';document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const j=+b.dataset.opt;if(q.options[j][1]===q.w){b.classList.add('ok');state.round++;if(state.round===4){saveAndNext()}else{game0();feedback('Верно! Читай дальше.',true)}}else{b.classList.add('no');feedback('Посмотри ещё раз.')}})}
+const rows=['ПОДАРОКЖ','БЖРТЫФСШЛ','АЁЛКАМРАТ','НКОЛЖШУРИ','ТГРПБАФВО','ЫЦЛСВЧХУМ','ЯЖФУОАРЗК','КРИМЁДПНУ','ЛОТЕЧВАЯЖ'];
+// В сетке: ПОДАРОК — строка 1; ЁЛКА — строка 3, 2–5; БАНТ — вертикаль, ШАР — отдельная строка ниже.
+const grid=['ПОДАРОКЖ','БЖРТЫФСШЛ','АЁЛКАМРАТ','НКОЛЖШУРИ','ТГРПБАФВО','ЫЦЛСВЧХУМ','ЯЖФУАРЗКС','КРИМЁДПНА','ЛОТЕЧВАЯР'];
+const targetWords=['ПОДАРОК','ЁЛКА','ШАР','БАНТ'];
+// Build a verified grid with exact clear horizontal paths to avoid accidental inconsistent labels.
+const matrix=['ПОДАРОКЖ','БЖРТЫФСШЛ','АЁЛКАМРАТ','НКОЛЖШУРИ','ТГРПБАФВО','ЫЦЛСВЧХУМ','ЯЖФУАРЗКС','КРИМЁДПНА','БАНТЧВАЯР'];
+function game1(){const letters=matrix.join('');$('#game').innerHTML='<p class="note">Найди 4 слова. Нажимай буквы по порядку.</p><div class="wordlist">'+targetWords.map(w=>'<span id="w-'+w+'" class="'+(state.found.includes(w)?'found':'')+'">'+w+'</span>').join('')+'</div><div class="wordgrid">'+letters.split('').map((ch,i)=>'<button data-cell="'+i+'" aria-label="Буква '+ch+'" class="'+(state.trace.includes(i)?'selected':'')+'">'+ch+'</button>').join('')+'</div><div class="row"><button id="erase">Стереть выбор</button><span class="counter">'+state.found.length+' / 4</span></div>';document.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cell;if(state.trace.includes(i))return;if(state.trace.length){const last=state.trace.at(-1),d=Math.abs(last-i);if(d!==1&&d!==9){feedback('Выбирай соседнюю букву.');return}if(d===1&&Math.floor(last/9)!==Math.floor(i/9)){feedback('Не переходи через край.');return}if(state.trace.length>1){let prev=state.trace.at(-2),delta=last-prev;if(i-last!==delta){feedback('Двигайся прямо.');return}}}
+state.trace.push(i);const s=state.trace.map(n=>letters[n]).join('');if(targetWords.includes(s)&&!state.found.includes(s)){state.found.push(s);state.trace=[];game1();if(state.found.length===4)saveAndNext();else feedback('Нашёл! Ищи дальше.',true)}else if(s.length>7){state.trace=[];game1();feedback('Попробуй другую дорожку.')}else{b.classList.add('selected')}});$('#erase').onclick=()=>{state.trace=[];game1()}}
+const calc=[['8 + 2',10],['7 − 3',4],['6 − 4',2],['5 + 5',10],['9 + 1',10],['10 − 1',9],['□ + 4 = 9',5],['10 − □ = 6',4]];
+function game2(){state.math=Array(calc.length).fill(null);drawMath()}
+function drawMath(){const set=state.math;$('#game').innerHTML='<p class="note">Выбери ответ. Посылки любят счёт!</p>'+calc.map(([expr,answer],idx)=>'<div class="question '+(set[idx]===answer?'solved':'')+'"><h3>'+(idx+1)+'. '+expr+' = '+(expr.includes('□')?'?':'□')+'</h3><div class="row">'+[...new Set([answer, (answer+2)%11, (answer+5)%11])].sort((a,b)=>a-b).map(n=>'<button class="answer-btn '+(set[idx]===n?'chosen':'')+'" data-q="'+idx+'" data-v="'+n+'" '+(set[idx]===answer?'disabled':'')+'>'+n+'</button>').join('')+'</div></div>').join('')+'<p class="counter">'+set.filter((x,i)=>x===calc[i][1]).length+' / '+calc.length+'</p>';document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,v=+b.dataset.v;if(v===calc[i][1]){set[i]=v;if(set.every((x,j)=>x===calc[j][1]))saveAndNext();else{drawMath();feedback('Верно! Ещё один пример.',true)}}else feedback('Проверь счёт. Можно ещё раз.')})}
+const solution=['⛄','🌰','🎄','❄️'];
+const puzzle=[['','🌰','🎄','❄️'],['🎄','❄️','⛄',''],['🌰','⛄','','🎄'],['❄️','','🌰','⛄']];
+function game3(){state.sudoku=puzzle.map(row=>row.map(ch=>ch||''));drawSudoku()}
+function drawSudoku(){const s=state.sudoku;$('#game').innerHTML='<p class="note">В каждом ряду — четыре разных рисунка.</p><div class="sudoku">'+s.flat().map((v,i)=>'<button class="'+(puzzle[Math.floor(i/4)][i%4]?'fixed':v===solution[(Math.floor(i/4)+i%4)%4]?'valid':'')+'" data-pos="'+i+'">'+(v||'❔')+'</button>').join('')+'</div><div class="choices">'+solution.map(ch=>'<button class="choice" style="min-height:75px" data-piece="'+ch+'">'+ch+'</button>').join('')+'</div><p class="hint">Нажми пустую клетку, потом нужный рисунок.</p>';let chosen=null;document.querySelectorAll('[data-pos]').forEach(b=>{const i=+b.dataset.pos,r=Math.floor(i/4),c=i%4;if(puzzle[r][c])return;b.onclick=()=>{chosen=[r,c];document.querySelectorAll('[data-pos]').forEach(x=>x.style.outline='');b.style.outline='4px solid #ffb700';feedback('Выбери картинку внизу.')}});document.querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{if(!chosen){feedback('Сначала нажми пустую клетку.');return}const [r,c]=chosen,ch=b.dataset.piece;const correct=solution.filter(item=>!puzzle[r].includes(item))[0]; // unique missing symbol in row
+if(ch!==correct){feedback('Посмотри на этот ряд ещё раз.');return}state.sudoku[r][c]=ch;chosen=null;if(state.sudoku.every(row=>row.every(Boolean)))saveAndNext();else{drawSudoku();feedback('Верно! Собери следующую клетку.',true)}})}
+const objects=[{w:'СОБАКА',em:'🐕',x:71,y:64},{w:'ШАПКА',em:'🧢',x:33,y:38},{w:'РЮКЗАК',em:'🎒',x:56,y:75},{w:'УДОЧКА',em:'🎣',x:52,y:37},{w:'ЕЛЬ',em:'🌲',x:86,y:22},{w:'РЫБА',em:'🐟',x:38,y:79}];
+function game4(){state.seen=[];drawScene()}
+function drawScene(){const w=objects[state.seen.length];$('#game').innerHTML='<p class="note">Найди на рисунке: <strong>'+w.w+'</strong></p><div class="scene"><span style="position:absolute;left:7%;top:36%;font-size:56px">🧑‍🚀</span><span style="position:absolute;left:50%;top:58%;font-size:40px">🕳️</span>'+objects.map((o,i)=>'<button class="object '+(state.seen.includes(i)?'found':'')+'" data-object="'+i+'" style="left:'+o.x+'%;top:'+o.y+'%;transform:translate(-50%,-50%)" aria-label="Предмет '+(i+1)+'">'+o.em+'</button>').join('')+'</div><p class="counter">'+state.seen.length+' из '+objects.length+'</p>';document.querySelectorAll('[data-object]').forEach(b=>b.onclick=()=>{const i=+b.dataset.object;if(objects[i].w===w.w){state.seen.push(i);if(state.seen.length===objects.length)saveAndNext();else{drawScene();feedback('Груз найден!',true)}}else feedback('Это другой предмет. Ищи ещё.')})}
+$('#restart').onclick=()=>{if(confirm('Начать всё сначала? Прогресс будет стёрт.')){state.done=[false,false,false,false,false];persist();renderMap();open(0)}};
+renderMap();play.innerHTML='<h2>Привет! Я Шпонка 🤖</h2><p class="note">Нам нужно доставить 5 зимних посылок. Нажми первую планету!</p><p>Читай, считай, ищи и играй. Готовые станции будут отмечены ✅.</p>';
+})();
+</script></body></html>
