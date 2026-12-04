@@ -80,7 +80,7 @@ const wordCards=[
 function game0(){const q=wordCards[state.round];$('#game').innerHTML='<p class="note">Прочитай: <strong style="font-size:35px">'+q.w+'</strong></p><p>Где этот груз?</p><div class="choices">'+q.options.map(([em,w],j)=>'<button class="choice" data-opt="'+j+'"><span class="pic">'+em+'</span></button>').join('')+'</div><p class="hint">'+(state.round+1)+' из 4</p>';document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const j=+b.dataset.opt;if(q.options[j][1]===q.w){b.classList.add('ok');state.round++;if(state.round===4){saveAndNext()}else{game0();feedback('Верно! Читай дальше.',true)}}else{b.classList.add('no');feedback('Посмотри ещё раз.')}})}
 const rows=['ПОДАРОКЖ','БЖРТЫФСШЛ','АЁЛКАМРАТ','НКОЛЖШУРИ','ТГРПБАФВО','ЫЦЛСВЧХУМ','ЯЖФУОАРЗК','КРИМЁДПНУ','ЛОТЕЧВАЯЖ'];
 // В сетке: ПОДАРОК — строка 1; ЁЛКА — строка 3, 2–5; БАНТ — вертикаль, ШАР — отдельная строка ниже.
-const grid=['ПОДАРОКЖ','БЖРТЫФСШЛ','АЁЛКАМРАТ','НКОЛЖШУРИ','ТГРПБАФВО','ЫЦЛСВЧХУМ','ЯЖФУАРЗКС','КРИМЁДПНА','ЛОТЕЧВАЯР'];
+const grid=['ПОДАРОКЖ','БЖРТЫФСШЛ','АЁЛКАМРАТ','НКОЛЖШУРИ','ТГРПБАФВО','ЫЦЛСВЧХУМ','ШАРЖЁКЛТС','КРИМЁДПНА','ЛОТЕЧВАЯР'];
 const targetWords=['ПОДАРОК','ЁЛКА','ШАР','БАНТ'];
 // Build a verified grid with exact clear horizontal paths to avoid accidental inconsistent labels.
 const matrix=['ПОДАРОКЖ','БЖРТЫФСШЛ','АЁЛКАМРАТ','НКОЛЖШУРИ','ТГРПБАФВО','ЫЦЛСВЧХУМ','ЯЖФУАРЗКС','КРИМЁДПНА','БАНТЧВАЯР'];
