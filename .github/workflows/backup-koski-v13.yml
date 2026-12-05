@@ -1,0 +1,30 @@
+name: Backup Koski v13 for private archive
+on:
+  push:
+    paths:
+      - '.github/workflows/backup-koski-v13.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm unchanged v13 and create archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f sprava-ab-zniklyh-koskah/preview-reading-v13.html
+          mkdir -p archive
+          cp sprava-ab-zniklyh-koskah/preview-reading-v13.html archive/Spрава_ab_zniklyh_koskah_FULL_v13.html
+          sha256sum archive/Spрава_ab_zniklyh_koskah_FULL_v13.html > archive/SHA256.txt
+          sha1sum archive/Spрава_ab_zniklyh_koskah_FULL_v13.html > archive/SHA1.txt
+          wc -c archive/Spрава_ab_zniklyh_koskah_FULL_v13.html
+      - name: Save unchanged bytes as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: koski-v13-source-immutable-backup
+          path: archive/
+          if-no-files-found: error
+          retention-days: 7
